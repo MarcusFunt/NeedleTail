@@ -17,6 +17,11 @@ boolean = [
   "manifold3d",
   "networkx",
 ]
+optimization = [
+  "optuna>=4.2",
+  "scipy",
+  "torch",
+]
 
 [tool.setuptools]
-packages = ["needletail"]
+packages = ["needletail", "needletail.optimization"]

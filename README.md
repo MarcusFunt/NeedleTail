@@ -96,3 +96,37 @@ simpleFoam
 ```
 
 Propeller display geometry is excluded from the OpenFOAM wall STL. Model propellers separately with an actuator disk, MRF, or AMI setup.
+
+## CFD Optimizer
+
+The optimizer replaces fixed hand-written CFD variants with a resumable Optuna study. It samples normalized geometry variables, writes a candidate YAML, runs fast geometry and packaging checks, then runs OpenFOAM only for feasible candidates.
+
+Install the optimization dependencies:
+
+```powershell
+python -m pip install -r requirements-optimization.txt
+```
+
+Run a high-speed single-point study:
+
+```powershell
+python scripts/optimize_cfd.py --trials 30
+```
+
+Study outputs are written under `generated/optimization/study_001/`:
+
+- `study.db`: resumable Optuna SQLite storage.
+- `study_manifest.json`: exact config/search/constraint/mesh inputs.
+- `trial_####_<hash>/`: candidate config, geometry, OpenFOAM case, validation, and trial result.
+- `summary.json`, `summary.csv`, `report.md`: rolling study reports.
+- `best/`: snapshots of the current best candidate config and trial result.
+
+The default sampler is `auto`: it uses Optuna's Gaussian-process sampler when `scipy` and `torch` are available, and falls back to TPE otherwise. Use `--sampler gp`, `--sampler tpe`, or `--sampler random` to force a mode.
+
+For a local smoke test that does not run OpenFOAM, use:
+
+```powershell
+python scripts/optimize_cfd.py --trials 2 --skip-openfoam --sampler random --output-root generated/optimization/smoke
+```
+
+`--skip-openfoam` uses a geometry proxy objective only. It is useful for checking candidate generation and constraints, not for aerodynamic ranking.

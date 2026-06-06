@@ -1,0 +1,45 @@
+version: 1
+description: >
+  Hard feasibility checks used before expensive CFD runs. These are deliberately
+  conservative first-pass constraints and should be tightened once measured
+  component dimensions, propeller flex, and mesh-convergence uncertainty are
+  available.
+
+hard:
+  maximum_body_length_mm: 300.0
+  maximum_body_width_mm: 275.0
+  maximum_body_height_mm: 275.0
+  maximum_total_propeller_envelope_width_mm: 340.0
+  maximum_total_propeller_envelope_height_mm: 340.0
+  minimum_fairing_to_propeller_plane_clearance_mm: 0.75
+  minimum_propeller_plane_to_pod_nose_clearance_mm: 2.0
+  minimum_propeller_to_propeller_clearance_mm: 20.0
+  minimum_wing_local_thickness_mm: 1.40
+  minimum_tip_chord_mm: 34.0
+  minimum_pod_max_diameter_mm: 21.0
+  minimum_pod_nose_diameter_mm: 18.5
+  minimum_wall_faces: 5000
+  minimum_mesh_cells: 100000
+  minimum_wall_patch_faces: 5000
+  require_openfoam_wall_exported: true
+  require_propellers_excluded_from_wall: true
+  require_mesh_boolean_union: false
+
+packaging:
+  fuselage_volumes:
+    - name: battery
+      fraction_range: [0.36, 0.62]
+      required_width_mm: 34.0
+      required_height_mm: 24.0
+      clearance_mm: 2.0
+    - name: avionics_stack
+      fraction_range: [0.45, 0.68]
+      required_width_mm: 28.0
+      required_height_mm: 20.0
+      clearance_mm: 2.0
+
+convergence:
+  minimum_force_rows: 10
+  tail_fraction: 0.35
+  maximum_cd_tail_std: 0.020
+  maximum_cl_tail_std: 0.050

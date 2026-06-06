@@ -1,0 +1,103 @@
+version: 1
+description: >
+  Normalized design-variable set for the first NeedleTail CFD optimizer. The
+  optimizer samples each variable in 0..1 and maps it into these physical
+  bounds before writing a candidate YAML configuration.
+
+variables:
+  - name: fuselage_width_scale
+    kind: float
+    low: 0.90
+    high: 1.04
+    baseline: 1.0
+    transform: scale_fuselage_width
+    unit: scale
+
+  - name: fuselage_height_scale
+    kind: float
+    low: 0.90
+    high: 1.04
+    baseline: 1.0
+    transform: scale_fuselage_height
+    unit: scale
+
+  - name: horizontal_root_chord_mm
+    kind: float
+    low: 68.0
+    high: 88.0
+    baseline: 80.0
+    transform: set_path
+    path: wings.horizontal_wing.root_chord_mm
+    unit: mm
+
+  - name: horizontal_tip_chord_mm
+    kind: float
+    low: 42.0
+    high: 60.0
+    baseline: 52.0
+    transform: set_path
+    path: wings.horizontal_wing.tip_chord_mm
+    unit: mm
+
+  - name: horizontal_sweep_tip_mm
+    kind: float
+    low: 10.0
+    high: 30.0
+    baseline: 20.0
+    transform: set_path
+    path: wings.horizontal_wing.sweep_tip_mm
+    unit: mm
+
+  - name: horizontal_thickness_scale
+    kind: float
+    low: 0.78
+    high: 1.02
+    baseline: 0.88
+    transform: set_path
+    path: wings.horizontal_wing.thickness_scale
+    unit: scale
+
+  - name: horizontal_tip_twist_deg
+    kind: float
+    low: -1.20
+    high: 0.40
+    baseline: -0.35
+    transform: set_path
+    path: wings.horizontal_wing.twist_tip_deg
+    unit: deg
+
+  - name: pod_length_mm
+    kind: float
+    low: 112.0
+    high: 142.0
+    baseline: 126.0
+    transform: set_path
+    path: pods.length_mm
+    unit: mm
+
+  - name: pod_max_diameter_mm
+    kind: float
+    low: 22.0
+    high: 28.0
+    baseline: 24.2
+    transform: set_path
+    path: pods.max_diameter_mm
+    unit: mm
+
+  - name: pod_nose_diameter_mm
+    kind: float
+    low: 18.6
+    high: 23.0
+    baseline: 19.0
+    transform: set_path
+    path: pods.nose_diameter_mm
+    unit: mm
+
+  - name: front_fairing_length_mm
+    kind: float
+    low: 4.0
+    high: 10.0
+    baseline: 7.1
+    transform: set_path
+    path: motor.front_fairing_length_mm
+    unit: mm

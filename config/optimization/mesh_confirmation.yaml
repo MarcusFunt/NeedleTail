@@ -1,0 +1,15 @@
+version: 1
+name: confirmation
+quality: cfd
+openfoam:
+  base_cell_size_m: 0.03
+  surface_refinement_min: 4
+  surface_refinement_max: 5
+  feature_refinement_level: 4
+  cells_between_levels: 4
+  upstream_lengths: 4.0
+  downstream_lengths: 8.0
+  side_lengths: 5.0
+  end_time: 300
+  write_interval: 50
+  note: "Finer confirmation tier for rerunning best candidates."

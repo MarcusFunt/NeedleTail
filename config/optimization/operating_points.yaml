@@ -1,0 +1,19 @@
+version: 1
+primary:
+  name: fast_screening
+  freestream_speed_mps: 65.0
+  reference_area_m2: 0.015
+  objective: aerodynamic_power
+  trim_mode: none
+  note: >
+    First optimizer target. This is not yet a trimmed multi-point objective;
+    it minimizes drag power at one high-speed condition using the current
+    OpenFOAM forceCoeffs setup.
+
+confirmation_points:
+  - name: medium_speed
+    freestream_speed_mps: 45.0
+    reference_area_m2: 0.015
+  - name: high_speed
+    freestream_speed_mps: 75.0
+    reference_area_m2: 0.015

@@ -1,0 +1,46 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Website:  https://openfoam.org
+    \\  /    A nd           | Version:  13
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    format      ascii;
+    class       polyBoundaryMesh;
+    location    "constant/polyMesh";
+    object      boundary;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+4
+(
+    inlet
+    {
+        type            patch;
+        nFaces          6084;
+        startFace       1966365;
+    }
+    outlet
+    {
+        type            patch;
+        nFaces          6084;
+        startFace       1972449;
+    }
+    farfield
+    {
+        type            patch;
+        nFaces          29016;
+        startFace       1978533;
+    }
+    needletail_wall
+    {
+        type            wall;
+        inGroups        List<word> 1(wall);
+        nFaces          14522;
+        startFace       2007549;
+    }
+)
+
+// ************************************************************************* //

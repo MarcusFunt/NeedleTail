@@ -1,0 +1,57 @@
+[
+  {
+    "case_dir": "generated/cfd_validation/final/openfoam",
+    "foam_to_vtk_log": "generated/cfd_validation/final/openfoam/visualization/log.foamToVTK",
+    "manifest": {
+      "case_dir": "/mnt/c/Users/marcu/Documents/NeedleTail/generated/cfd_validation/final/openfoam",
+      "images": [
+        {
+          "file": "/mnt/c/Users/marcu/Documents/NeedleTail/generated/cfd_validation/final/openfoam/visualization/wall_pressure_perspective.png",
+          "kind": "wall pressure",
+          "range": [
+            -228.47299194335938,
+            182.32400512695312
+          ],
+          "scalar": "p"
+        },
+        {
+          "file": "/mnt/c/Users/marcu/Documents/NeedleTail/generated/cfd_validation/final/openfoam/visualization/wall_speed_perspective.png",
+          "kind": "wall near-cell speed",
+          "range": [
+            1.4916628334062771,
+            22.11605432818187
+          ],
+          "scalar": "U_mag"
+        },
+        {
+          "file": "/mnt/c/Users/marcu/Documents/NeedleTail/generated/cfd_validation/final/openfoam/visualization/slice_z0_speed_top.png",
+          "kind": "horizontal midplane speed",
+          "range": [
+            0.9133140700211371,
+            22.058984670014635
+          ],
+          "scalar": "U_mag"
+        },
+        {
+          "file": "/mnt/c/Users/marcu/Documents/NeedleTail/generated/cfd_validation/final/openfoam/visualization/slice_y0_speed_side.png",
+          "kind": "vertical midplane speed",
+          "range": [
+            0.9132593048142188,
+            21.929863484837053
+          ],
+          "scalar": "U_mag"
+        }
+      ],
+      "label": "final",
+      "renderer_stdout": "{\"rendered\": 4, \"output_dir\": \"/mnt/c/Users/marcu/Documents/NeedleTail/generated/cfd_validation/final/openfoam/visualization\"}",
+      "time": "100",
+      "vtk": {
+        "volume": "/mnt/c/Users/marcu/Documents/NeedleTail/generated/cfd_validation/final/openfoam/VTK/openfoam_100.vtk",
+        "wall": "/mnt/c/Users/marcu/Documents/NeedleTail/generated/cfd_validation/final/openfoam/VTK/needletail_wall/needletail_wall_100.vtk"
+      }
+    },
+    "name": "final",
+    "status": "ok",
+    "visualization_dir": "generated/cfd_validation/final/openfoam/visualization"
+  }
+]

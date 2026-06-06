@@ -1,0 +1,71 @@
+/*---------------------------------------------------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Website:  https://openfoam.org
+    \\  /    A nd           | Version:  13
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+Build  : 13-441953dfbb42
+Exec   : blockMesh
+Date   : Jun 06 2026
+Time   : 13:24:38
+Host   : "MarcusLaptop"
+PID    : 1546
+I/O    : uncollated
+Case   : /mnt/c/Users/marcu/Documents/NeedleTail/generated/cfd_validation/final/openfoam
+nProcs : 1
+sigFpe : Enabling floating point exception trapping (FOAM_SIGFPE).
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 10)
+allowSystemOperations : Allowing user-supplied system call operations
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+Reading "blockMeshDict"
+
+Creating block mesh from
+    "system/blockMeshDict"
+Creating block edges
+No non-planar block faces defined
+Creating topology blocks
+Creating topology patches
+
+Creating block mesh topology
+
+Basic statistics
+    Number of internal faces : 0
+    Number of boundary faces : 6
+    Number of defined boundary faces : 6
+    Number of undefined boundary faces : 0
+
+Checking topology
+Creating block offsets
+Creating merge list .
+
+Creating polyMesh from blockMesh
+Creating patches
+Creating cells
+Creating points with scale 1
+    Block 0 cell size :
+        i : 0.0398387
+        j : 0.0398743 .. 0.0398743
+        k : 0.0398743
+
+Writing polyMesh
+----------------
+Mesh Information
+----------------
+  boundingBox: (-2.4225 -1.5551 -1.5551) (1.2825 1.5551 1.5551)
+  nPoints: 586654
+  nCells: 565812
+  nFaces: 1718028
+  nInternalFaces: 1676844
+----------------
+Patches
+----------------
+  patch 0 (start: 1676844 size: 6084) name: inlet
+  patch 1 (start: 1682928 size: 6084) name: outlet
+  patch 2 (start: 1689012 size: 29016) name: farfield
+
+End
+

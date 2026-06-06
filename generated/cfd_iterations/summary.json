@@ -1,174 +1,78 @@
 [
   {
-    "bounds_m": {
-      "max": [
-        0.1425,
-        0.131498550415,
-        0.131498550415
-      ],
-      "min": [
-        -0.1425,
-        -0.131498550415,
-        -0.131498550415
-      ],
-      "size": [
-        0.285,
-        0.26299710083,
-        0.26299710083
-      ]
-    },
     "case_dir": "generated/cfd_iterations/iter00_baseline/openfoam",
     "cd_final": 0.1646429,
     "cd_tail_mean": 0.1582980818181818,
     "cells": 35860,
     "cl_final": 0.0207188,
-    "cl_front_final": 0.01263067,
-    "cl_front_tail_mean": 0.012533913636363636,
-    "cl_rear_final": 0.00808813,
-    "cl_rear_tail_mean": 0.008039859363636364,
     "cl_tail_mean": 0.02057377272727273,
     "cm_final": 0.00227127,
     "cm_tail_mean": 0.002247027181818182,
-    "config": "generated/cfd_iterations/iter00_baseline/config.yaml",
-    "drag_n_final": 0.6050626575,
     "drag_n_tail_mean": 0.5817454506818182,
     "force_rows": 29,
     "iteration": 0,
     "name": "iter00_baseline",
     "note": "Original NeedleTail geometry with exposed motor-front caps.",
+    "quality_warning": "screening mesh: low cell count; screening mesh: low wall-patch face count",
     "status": "ok",
-    "time_final": 28.0,
-    "wall_area_m2": 0.12046321195471411,
-    "wall_faces": 52230,
-    "wall_volume_m3": 0.0008988801819277046
+    "wall_area_m2": "0.12046321195471411",
+    "wall_patch_faces": 416
   },
   {
-    "bounds_m": {
-      "max": [
-        0.1425,
-        0.131498550415,
-        0.131498550415
-      ],
-      "min": [
-        -0.1425,
-        -0.131498550415,
-        -0.131498550415
-      ],
-      "size": [
-        0.285,
-        0.26299710083,
-        0.26299710083
-      ]
-    },
     "case_dir": "generated/cfd_iterations/iter01_motor_fairings/openfoam",
     "cd_final": 0.1462817,
     "cd_tail_mean": 0.1402613090909091,
     "cells": 35860,
     "cl_final": 0.007497331,
-    "cl_front_final": 0.003714147,
-    "cl_front_tail_mean": 0.003864299727272727,
-    "cl_rear_final": 0.003783184,
-    "cl_rear_tail_mean": 0.003897023636363636,
     "cl_tail_mean": 0.007761323545454546,
     "cm_final": -3.451845e-05,
     "cm_tail_mean": -1.6361947545454546e-05,
-    "config": "generated/cfd_iterations/iter01_motor_fairings/config.yaml",
-    "drag_n_final": 0.5375852474999999,
     "drag_n_tail_mean": 0.5154603109090908,
     "force_rows": 29,
     "iteration": 1,
     "name": "iter01_motor_fairings",
     "note": "Added short spinner-like fairings ahead of all four motor bell faces.",
+    "quality_warning": "screening mesh: low cell count; screening mesh: low wall-patch face count",
     "status": "ok",
-    "time_final": 28.0,
-    "wall_area_m2": 0.12271266594401788,
-    "wall_faces": 57990,
-    "wall_volume_m3": null
+    "wall_area_m2": "0.12271266594401788",
+    "wall_patch_faces": 416
   },
   {
-    "bounds_m": {
-      "max": [
-        0.1425,
-        0.131498550415,
-        0.131498550415
-      ],
-      "min": [
-        -0.1425,
-        -0.131498550415,
-        -0.131498550415
-      ],
-      "size": [
-        0.285,
-        0.26299710083,
-        0.26299710083
-      ]
-    },
     "case_dir": "generated/cfd_iterations/iter02_slim_fuselage/openfoam",
     "cd_final": 0.1408312,
     "cd_tail_mean": 0.13664512727272726,
     "cells": 35880,
     "cl_final": 0.02762377,
-    "cl_front_final": 0.01680718,
-    "cl_front_tail_mean": 0.016593022727272727,
-    "cl_rear_final": 0.01081659,
-    "cl_rear_tail_mean": 0.01065506090909091,
     "cl_tail_mean": 0.027248083636363638,
     "cm_final": 0.002995292,
     "cm_tail_mean": 0.0029689805454545456,
-    "config": "generated/cfd_iterations/iter02_slim_fuselage/config.yaml",
-    "drag_n_final": 0.5175546599999999,
     "drag_n_tail_mean": 0.5021708427272726,
     "force_rows": 29,
     "iteration": 2,
     "name": "iter02_slim_fuselage",
     "note": "Kept the motor fairings and slimmed the fuselage cross-section with a longer nose taper.",
+    "quality_warning": "screening mesh: low cell count; screening mesh: low wall-patch face count",
     "status": "ok",
-    "time_final": 28.0,
-    "wall_area_m2": 0.1198090119722433,
-    "wall_faces": 58186,
-    "wall_volume_m3": null
+    "wall_area_m2": "0.1198090119722433",
+    "wall_patch_faces": 420
   },
   {
-    "bounds_m": {
-      "max": [
-        0.1425,
-        0.13008392334,
-        0.13008392334
-      ],
-      "min": [
-        -0.1425,
-        -0.13008392334,
-        -0.13008392334
-      ],
-      "size": [
-        0.285,
-        0.26016784668,
-        0.26016784668
-      ]
-    },
     "case_dir": "generated/cfd_iterations/iter03_trimmed_arms_pods/openfoam",
     "cd_final": 0.0979595,
     "cd_tail_mean": 0.09306545454545455,
     "cells": 36236,
     "cl_final": 0.008183546,
-    "cl_front_final": 0.005480288,
-    "cl_front_tail_mean": 0.005479143727272728,
-    "cl_rear_final": 0.002703258,
-    "cl_rear_tail_mean": 0.002684649727272727,
     "cl_tail_mean": 0.008163793727272727,
     "cm_final": 0.001388515,
     "cm_tail_mean": 0.001397247,
-    "config": "generated/cfd_iterations/iter03_trimmed_arms_pods/config.yaml",
-    "drag_n_final": 0.3600011625,
     "drag_n_tail_mean": 0.34201554545454543,
     "force_rows": 29,
     "iteration": 3,
     "name": "iter03_trimmed_arms_pods",
     "note": "Kept the slimmer fuselage, then reduced arm thickness/chord and reshaped pods into longer motor cowlings.",
+    "quality_warning": "screening mesh: low cell count; screening mesh: low wall-patch face count",
     "status": "ok",
-    "time_final": 28.0,
-    "wall_area_m2": 0.11048954688348556,
-    "wall_faces": 54386,
-    "wall_volume_m3": 0.0007507373033223589
+    "wall_area_m2": "0.11048954688348556",
+    "wall_patch_faces": 408
   }
 ]

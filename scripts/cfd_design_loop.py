@@ -202,6 +202,23 @@ def parse_cells(log_path: Path) -> int | None:
     return int(matches[-1]) if matches else None
 
 
+def parse_wall_patch_faces(log_path: Path) -> int | None:
+    if not log_path.exists():
+        return None
+    text = log_path.read_text(encoding="utf-8", errors="replace")
+    matches = re.findall(r"^\s*needletail_wall\s+(\d+)\s+\d+", text, flags=re.MULTILINE)
+    return int(matches[-1]) if matches else None
+
+
+def screening_warning(cells: int | None, wall_patch_faces: int | None) -> str:
+    warnings = []
+    if cells is None or cells < 100_000:
+        warnings.append("screening mesh: low cell count")
+    if wall_patch_faces is None or wall_patch_faces < 5_000:
+        warnings.append("screening mesh: low wall-patch face count")
+    return "; ".join(warnings)
+
+
 def variant_geometry_stats(out_dir: Path) -> dict[str, Any]:
     report_path = out_dir / "metadata" / "geometry_report.json"
     if not report_path.exists():
@@ -235,7 +252,9 @@ def write_summary(out_root: Path, rows: list[dict[str, Any]]) -> None:
         "cm_tail_mean",
         "force_rows",
         "cells",
+        "wall_patch_faces",
         "wall_area_m2",
+        "quality_warning",
         "note",
         "case_dir",
     ]
@@ -249,20 +268,22 @@ def write_summary(out_root: Path, rows: list[dict[str, Any]]) -> None:
     lines = [
         "# NeedleTail CFD design loop",
         "",
-        "Coarse OpenFOAM 13 external-flow comparison at 20 m/s. Each iteration uses a generated STL wall, `surfaceFeatures`, `blockMesh`, `snappyHexMesh`, `checkMesh`, and `foamRun -solver incompressibleFluid`.",
+        "Coarse OpenFOAM 13 external-flow screening comparison at 20 m/s. These runs are useful only for catching large geometry regressions and choosing candidates for a proper validation run; do not treat the drag deltas as validated aerodynamic performance.",
         "",
-        "| Iteration | Variant | Cd tail mean | Drag N | Cl tail mean | Cells | Note |",
-        "| --- | --- | ---: | ---: | ---: | ---: | --- |",
+        "| Iteration | Variant | Cd tail mean | Drag N | Cl tail mean | Cells | Wall patch faces | Quality warning | Note |",
+        "| --- | --- | ---: | ---: | ---: | ---: | ---: | --- | --- |",
     ]
     for row in rows:
         lines.append(
-            "| {iteration} | {name} | {cd:.5f} | {drag:.3f} | {cl:.5f} | {cells} | {note} |".format(
+            "| {iteration} | {name} | {cd:.5f} | {drag:.3f} | {cl:.5f} | {cells} | {wall_patch_faces} | {quality_warning} | {note} |".format(
                 iteration=row.get("iteration", ""),
                 name=row.get("name", ""),
                 cd=float(row.get("cd_tail_mean", 0.0)),
                 drag=float(row.get("drag_n_tail_mean", 0.0)),
                 cl=float(row.get("cl_tail_mean", 0.0)),
                 cells=row.get("cells", ""),
+                wall_patch_faces=row.get("wall_patch_faces", ""),
+                quality_warning=row.get("quality_warning", ""),
                 note=row.get("note", ""),
             )
         )
@@ -317,6 +338,8 @@ def run_loop(base_config: Path, out_root: Path, timeout_s: int, skip_openfoam: b
             row["drag_n_final"] = dynamic_pressure * ref_area * float(row["cd_final"])
             row["drag_n_tail_mean"] = dynamic_pressure * ref_area * float(row["cd_tail_mean"])
             row["cells"] = parse_cells(case_dir / "log.checkMesh")
+            row["wall_patch_faces"] = parse_wall_patch_faces(case_dir / "log.checkMesh")
+            row["quality_warning"] = screening_warning(row.get("cells"), row.get("wall_patch_faces"))
             row["status"] = "ok"
         except Exception as exc:  # noqa: BLE001
             row["status"] = "failed"

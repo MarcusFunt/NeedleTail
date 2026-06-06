@@ -1,0 +1,34 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| NeedleTail generated OpenFOAM case                                        |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      surfaceFeaturesDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+surfaces
+(
+    "needletail_wall_m.stl"
+);
+
+includedAngle       150;
+geometricTestOnly   yes;
+
+subsetFeatures
+{
+    nonManifoldEdges    yes;
+    openEdges           yes;
+}
+
+trimFeatures
+{
+    minElem             0;
+    minLen              0.0;
+}
+
+writeObj            yes;
+verboseObj          no;

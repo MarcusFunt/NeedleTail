@@ -1,0 +1,2 @@
+case,status,cd_tail_mean,drag_n_tail_mean,cl_tail_mean,cm_tail_mean,force_rows,time_final,cells,wall_patch_faces,mesh_note,case_dir
+final,ok,0.10946149722222222,0.4022710022916666,0.0054244541944444445,0.00037445371944444446,101,100.0,659197,14522,no prism boundary-layer stack,generated/cfd_validation/final/openfoam

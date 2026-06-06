@@ -1,0 +1,73 @@
+/*---------------------------------------------------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Website:  https://openfoam.org
+    \\  /    A nd           | Version:  13
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+Build  : 13-441953dfbb42
+Exec   : surfaceFeatures
+Date   : Jun 06 2026
+Time   : 12:42:40
+Host   : "MarcusLaptop"
+PID    : 736
+I/O    : uncollated
+Case   : /mnt/c/Users/marcu/Documents/NeedleTail/generated/cfd_iterations/iter01_motor_fairings/openfoam
+nProcs : 1
+sigFpe : Enabling floating point exception trapping (FOAM_SIGFPE).
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 10)
+allowSystemOperations : Allowing user-supplied system call operations
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+Reading "surfaceFeaturesDict"
+
+Surface            : "needletail_wall_m.stl"
+
+
+Feature line extraction is only valid on closed manifold surfaces.
+Statistics:
+Triangles    : 57990
+Vertices     : 28681
+Bounding Box : (-0.1425 -0.131499 -0.131499) (0.1425 0.131499 0.131499)
+
+
+Constructing feature set from included angle 2.61799
+Selecting edges purely based on geometric tests: yes
+
+Initial feature set:
+    feature points : 360
+    feature edges  : 5515
+    of which
+        region edges   : 640
+        external edges : 2298
+        internal edges : 2577
+
+
+Final feature set:
+points      : 5208
+edges       : 5515
+boundingBox : (-0.1425 -0.129 -0.129) (0.1425 0.129 0.129)
+point classification :
+    convex feature points          :        4
+    concave feature points         :        0
+    mixed feature points           :      356
+    other (non-feature) points     :     4848
+edge classification :
+    external (convex angle) edges  :     2298
+    internal (concave angle) edges :     2577
+    flat region edges              :        0
+    open edges                     :        0
+    multiply connected edges       :      640
+
+Writing extendedFeatureEdgeMesh to "constant/extendedFeatureEdgeMesh/needletail_wall_m.extendedFeatureEdgeMesh"
+
+Writing extendedEdgeMesh components to "/mnt/c/Users/marcu/Documents/NeedleTail/generated/cfd_iterations/iter01_motor_fairings/openfoam/constant/extendedFeatureEdgeMesh/needletail_wall_m"
+
+Writing featureEdgeMesh to "constant/triSurface/needletail_wall_m.eMesh"
+
+ExecutionTime = 0.396838 s  ClockTime = 2 s
+
+End
+

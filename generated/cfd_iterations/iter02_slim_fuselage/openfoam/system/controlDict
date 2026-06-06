@@ -1,0 +1,49 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| NeedleTail generated OpenFOAM case                                        |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      controlDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+application     simpleFoam;
+
+startFrom       startTime;
+startTime       0;
+stopAt          endTime;
+endTime         28;
+deltaT          1;
+writeControl    timeStep;
+writeInterval   28;
+purgeWrite      0;
+writeFormat     ascii;
+writePrecision  6;
+writeCompression off;
+timeFormat      general;
+timePrecision   6;
+runTimeModifiable true;
+
+functions
+{
+    forceCoeffs
+    {
+        type            forceCoeffs;
+        libs            ("libforces.so");
+        patches         (needletail_wall);
+        rho             rhoInf;
+        rhoInf          1.225;
+        CofR            (0 0 0);
+        liftDir         (0 0 1);
+        dragDir         (-1 0 0);
+        pitchAxis       (0 1 0);
+        magUInf         20;
+        lRef            0.285;
+        Aref            0.015;
+        writeControl    timeStep;
+        writeInterval   1;
+    }
+}

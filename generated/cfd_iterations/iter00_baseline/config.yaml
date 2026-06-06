@@ -1,0 +1,222 @@
+project:
+  name: NeedleTail
+  units: mm
+  coordinate_system:
+    x: forward
+    y: aircraft_right
+    z: up
+quality: preview
+output_dir: generated/cfd_iterations/iter00_baseline
+assets:
+  motor_step_source: C:/Users/marcu/Downloads/XING2 1404 v5.step
+  motor_reference_stl: generated/motor/motor_reference.stl
+  propeller_source_scad: external/Propeller+Generator.scad
+quality_levels:
+  preview:
+    section_loop_points: 128
+    fuselage_stations: 35
+    pod_stations: 27
+    wing_stations: 11
+    wing_blend_stations: 7
+    motor_segments: 80
+  cfd:
+    section_loop_points: 192
+    fuselage_stations: 61
+    pod_stations: 49
+    wing_stations: 17
+    wing_blend_stations: 11
+    motor_segments: 128
+airfoil:
+  code: 0008
+  chord_reference: 0.42
+  point_spacing: cosine
+  trailing_edge: finite
+  trailing_edge_thickness_mm: 0.25
+fuselage:
+  length_mm: 285.0
+  max_width_mm: 64.0
+  max_height_mm: 76.0
+  max_section_fraction_from_tail: 0.72
+  nose_power: 1.55
+  tail_power: 1.35
+  nose_tip_diameter_mm: 5.0
+  tail_cutoff_diameter_mm: 22.0
+  superellipse_exponent: 2.22
+  vertical_offset_mm: 0.0
+  horizontal_offset_mm: 0.0
+  explicit_stations:
+  - fraction: 0.0
+    width_mm: 24.0
+    height_mm: 22.0
+  - fraction: 0.08
+    width_mm: 30.0
+    height_mm: 25.0
+  - fraction: 0.17
+    width_mm: 38.0
+    height_mm: 32.0
+  - fraction: 0.32
+    width_mm: 50.0
+    height_mm: 48.0
+  - fraction: 0.5
+    width_mm: 58.0
+    height_mm: 64.0
+  - fraction: 0.66
+    width_mm: 64.0
+    height_mm: 76.0
+  - fraction: 0.8
+    width_mm: 62.0
+    height_mm: 76.0
+  - fraction: 0.91
+    width_mm: 48.0
+    height_mm: 62.0
+  - fraction: 0.98
+    width_mm: 18.0
+    height_mm: 26.0
+  - fraction: 1.0
+    width_mm: 6.0
+    height_mm: 8.0
+wings:
+  horizontal_wing:
+    airfoil: 0008
+    span_mm: 118.0
+    body_junction_span_mm: 10.0
+    pod_blend_start_span_mm: 100.0
+    root_chord_mm: 86.0
+    tip_chord_mm: 58.0
+    incidence_deg: 0.0
+    twist_tip_deg: -1.0
+    center_x_mm: -34.0
+    centerline_offset_mm: 0.0
+    sweep_tip_mm: 16.0
+    thickness_scale: 1.0
+    stations:
+    - fraction: 0.0
+      chord_factor: 1.08
+      thickness_factor: 1.55
+      sweep_factor: -0.06
+    - fraction: 0.1
+      chord_factor: 1.04
+      thickness_factor: 1.25
+      sweep_factor: 0.02
+    - fraction: 0.25
+      chord_factor: 1.0
+      thickness_factor: 1.05
+      sweep_factor: 0.15
+    - fraction: 0.45
+      chord_factor: 0.95
+      thickness_factor: 0.88
+      sweep_factor: 0.38
+    - fraction: 0.68
+      chord_factor: 0.9
+      thickness_factor: 0.76
+      sweep_factor: 0.65
+    - fraction: 0.86
+      chord_factor: 0.86
+      thickness_factor: 0.7
+      sweep_factor: 0.86
+    - fraction: 1.0
+      chord_factor: 0.84
+      thickness_factor: 0.68
+      sweep_factor: 1.0
+  vertical_wing:
+    inherit: horizontal_wing
+    centerline_offset_mm: 0.0
+    incidence_deg: 0.0
+    twist_tip_deg: 0.0
+pods:
+  span_position_mm: 118.0
+  center_x_mm: -17.0
+  length_mm: 112.0
+  max_diameter_mm: 27.0
+  nose_diameter_mm: 22.0
+  tail_diameter_mm: 3.0
+  max_diameter_fraction_from_tail: 0.78
+  superellipse_exponent: 2.0
+  wing_blend_length_mm: 18.0
+  display_modes:
+  - motor_only
+  - motor_plus_minimal_mount
+  - motor_plus_streamlined_pod
+motor:
+  model: XING2 1404 v5
+  mode: envelope
+  authoritative_step: C:/Users/marcu/Downloads/XING2 1404 v5.step
+  overall_diameter_mm: 18.6
+  overall_length_mm: 18.6
+  bell_diameter_mm: 18.6
+  bell_length_mm: 18.6
+  mounting_face_x_mm: 36.0
+  shaft_diameter_mm: 5.0
+  shaft_length_mm: 0.0
+  propeller_mount_x_mm: 62.5
+  bolt_circle_diameter_mm: 9.0
+  bolt_hole_count: 4
+  mass_g: null
+openfoam:
+  enabled: true
+  solver: simpleFoam
+  freestream_speed_mps: 20.0
+  air_kinematic_viscosity_m2_s: 1.5e-05
+  turbulence_intensity: 0.05
+  turbulent_viscosity_ratio: 10.0
+  reference_area_m2: 0.015
+  include_motors_in_wall: true
+  include_propellers_in_wall: false
+  base_cell_size_m: 0.075
+  upstream_lengths: 3.0
+  downstream_lengths: 5.0
+  side_lengths: 3.5
+  surface_refinement_min: 1
+  surface_refinement_max: 2
+  feature_refinement_level: 1
+  cells_between_levels: 2
+  end_time: 28
+  write_interval: 28
+  tri_surface_dir: generated/cfd_iterations/iter00_baseline/openfoam/constant/triSurface
+  wall_surface_name: needletail_wall
+  note: OpenFOAM wall geometry excludes visual propeller rings/blades; model propellers
+    with an actuator disk, MRF, or AMI setup separately.
+  iteration_note: iter00_baseline
+propeller:
+  enabled: true
+  configuration: puller
+  placement_note: Propeller planes are forward of the motor bells along +X. This is
+    a puller, not pusher, layout.
+  generated_geometry_enabled: false
+  disc_visualization_enabled: false
+  diameter_mm: 101.6
+  pitch_mm_per_rev: 76.2
+  blades: 2
+  hub_diameter_mm: 14.0
+  hub_height_mm: 7.0
+  chord_fraction: 0.22
+  ellipse_length_fraction: 1.15
+  root_naca: 4412
+  mid_naca: 2410
+  tip_naca: 8
+  trailing_edge_thickness_mm: 0.35
+  preview_slices: 24
+  cfd_slices: 72
+  rotation_pattern:
+    horizontal_right: 1
+    vertical_up: -1
+    horizontal_left: -1
+    vertical_down: 1
+  note: Generated propellers are visualization/exploration substitutes, not traced
+    Nazgul T4030 blade geometry.
+future_split:
+  enabled: false
+  plane_height_mm: -5.0
+  plane_pitch_deg: -1.5
+  rear_bias_mm: -8.0
+  overlap_lip_mm: 0.0
+  alignment_pins: []
+  screw_bosses: []
+fdm_constraints:
+  enabled_for_aerodynamic_mode: false
+  nozzle_diameter_mm: 0.4
+  layer_height_mm: 0.16
+  nominal_wall_multiple_mm: 0.45
+  minimum_printable_trailing_edge_mm: 0.45
+  minimum_local_radius_mm: 0.8
+  surface_chord_tolerance_mm: 0.1

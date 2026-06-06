@@ -1,0 +1,59 @@
+{
+  "source_step": "C:\\Users\\marcu\\Downloads\\XING2 1404 v5.step",
+  "output_stl": "generated\\motor\\motor_reference.stl",
+  "stl_tolerance_mm": 0.18,
+  "stl_angular_tolerance_rad": 0.35,
+  "radial_clip_radius_mm": 12.0,
+  "faces_before_clip": 201650,
+  "faces_after_clip": 197864,
+  "native_bounding_box_mm": {
+    "xlen": 19.900000199999972,
+    "ylen": 42.94416425839004,
+    "zlen": 18.65,
+    "xmin": -9.950000099999984,
+    "xmax": 9.950000099999988,
+    "ymin": -33.0,
+    "ymax": 9.94416425839004,
+    "zmin": -5.25,
+    "zmax": 13.4
+  },
+  "aligned_unclipped_bounding_box_mm": {
+    "xlen": 18.650000000000006,
+    "ylen": 42.94416425839004,
+    "zlen": 19.90000019999997,
+    "xmin": 7.820461828414544e-16,
+    "xmax": 18.650000000000006,
+    "ymin": -33.0,
+    "ymax": 9.94416425839004,
+    "zmin": -9.950000099999984,
+    "zmax": 9.950000099999984
+  },
+  "aligned_output_bounding_box_mm": {
+    "xmin": 7.7021722333370235e-16,
+    "xmax": 18.649999618530273,
+    "ymin": -11.880090713500977,
+    "ymax": 9.943336486816406,
+    "zmin": -9.923245429992676,
+    "zmax": 9.949911117553711,
+    "xlen": 18.649999618530273,
+    "ylen": 21.823427200317383,
+    "zlen": 19.873156547546387
+  },
+  "inferred_reference_geometry": {
+    "native_axis": "Z",
+    "aircraft_axis": "+X",
+    "front_side_in_native_step": "+Z",
+    "mounting_face_reference": "aligned STL rear face at X=0",
+    "overall_length_mm": 18.649999618530273,
+    "overall_diameter_mm": 21.823427200317383
+  },
+  "openscad_placement": {
+    "translate_to": "needletail_motor_mounting_face_positions[i]",
+    "additional_rotation_required": false
+  },
+  "notes": [
+    "This STL is intended as an aerodynamic and packaging reference.",
+    "Fine screw, bearing, and engraving details remain present in the authoritative STEP-derived mesh.",
+    "Use motor_mode=\"envelope\" for CFD unless the accurate mesh has been separately simplified and cleaned."
+  ]
+}

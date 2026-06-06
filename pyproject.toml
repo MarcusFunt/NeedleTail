@@ -1,0 +1,22 @@
+[project]
+name = "needletail"
+version = "0.1.0"
+description = "Parametric loft-based aerodynamic generator for the NeedleTail plus-layout aircraft."
+requires-python = ">=3.11"
+dependencies = [
+  "numpy",
+  "PyYAML",
+  "trimesh",
+]
+
+[project.optional-dependencies]
+step = [
+  "cadquery",
+]
+boolean = [
+  "manifold3d",
+  "networkx",
+]
+
+[tool.setuptools]
+packages = ["needletail"]

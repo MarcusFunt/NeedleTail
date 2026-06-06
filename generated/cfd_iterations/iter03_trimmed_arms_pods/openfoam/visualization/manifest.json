@@ -1,0 +1,47 @@
+{
+  "case_dir": "/mnt/c/Users/marcu/Documents/NeedleTail/generated/cfd_iterations/iter03_trimmed_arms_pods/openfoam",
+  "label": "iter03_trimmed_arms_pods",
+  "time": "28",
+  "vtk": {
+    "volume": "/mnt/c/Users/marcu/Documents/NeedleTail/generated/cfd_iterations/iter03_trimmed_arms_pods/openfoam/VTK/openfoam_28.vtk",
+    "wall": "/mnt/c/Users/marcu/Documents/NeedleTail/generated/cfd_iterations/iter03_trimmed_arms_pods/openfoam/VTK/needletail_wall/needletail_wall_28.vtk"
+  },
+  "images": [
+    {
+      "kind": "wall pressure",
+      "file": "/mnt/c/Users/marcu/Documents/NeedleTail/generated/cfd_iterations/iter03_trimmed_arms_pods/openfoam/visualization/wall_pressure_perspective.png",
+      "scalar": "p",
+      "range": [
+        -61.7144660949707,
+        78.94832611083984
+      ]
+    },
+    {
+      "kind": "wall near-cell speed",
+      "file": "/mnt/c/Users/marcu/Documents/NeedleTail/generated/cfd_iterations/iter03_trimmed_arms_pods/openfoam/visualization/wall_speed_perspective.png",
+      "scalar": "U_mag",
+      "range": [
+        14.786834305257837,
+        21.681750313750197
+      ]
+    },
+    {
+      "kind": "horizontal midplane speed",
+      "file": "/mnt/c/Users/marcu/Documents/NeedleTail/generated/cfd_iterations/iter03_trimmed_arms_pods/openfoam/visualization/slice_z0_speed_top.png",
+      "scalar": "U_mag",
+      "range": [
+        14.937243422322972,
+        21.630628662552308
+      ]
+    },
+    {
+      "kind": "vertical midplane speed",
+      "file": "/mnt/c/Users/marcu/Documents/NeedleTail/generated/cfd_iterations/iter03_trimmed_arms_pods/openfoam/visualization/slice_y0_speed_side.png",
+      "scalar": "U_mag",
+      "range": [
+        14.744965962810024,
+        21.408487589388674
+      ]
+    }
+  ]
+}

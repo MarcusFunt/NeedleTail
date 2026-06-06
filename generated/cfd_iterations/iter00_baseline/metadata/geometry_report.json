@@ -1,0 +1,273 @@
+{
+  "airfoil": {
+    "chord_reference": 0.42,
+    "code": "0008",
+    "point_spacing": "cosine",
+    "trailing_edge": "finite",
+    "trailing_edge_thickness_mm": 0.25
+  },
+  "bounds": {
+    "cfd_clean": {
+      "max": [
+        142.5,
+        131.49855,
+        131.49855
+      ],
+      "min": [
+        -142.5,
+        -131.49855,
+        -131.49855
+      ],
+      "size": [
+        285.0,
+        262.997101,
+        262.997101
+      ]
+    },
+    "outer_mold_line": {
+      "max": [
+        142.5,
+        131.49855,
+        131.49855
+      ],
+      "min": [
+        -142.5,
+        -131.49855,
+        -131.49855
+      ],
+      "size": [
+        285.0,
+        262.997099,
+        262.997099
+      ]
+    },
+    "with_motors": {
+      "max": [
+        142.5,
+        131.49855,
+        131.49855
+      ],
+      "min": [
+        -142.5,
+        -131.49855,
+        -131.49855
+      ],
+      "size": [
+        285.0,
+        262.997101,
+        262.997101
+      ]
+    },
+    "with_propellers": {
+      "max": [
+        142.5,
+        165.450667,
+        141.378642
+      ],
+      "min": [
+        -142.5,
+        -165.450667,
+        -141.378642
+      ],
+      "size": [
+        285.0,
+        330.901334,
+        282.757284
+      ]
+    }
+  },
+  "coordinate_system": {
+    "x": "forward",
+    "y": "aircraft_right",
+    "z": "up"
+  },
+  "loop_method": "ordered resampled closed loops with matching vertex counts per loft",
+  "motor_geometry": {
+    "bell_diameter_mm": 18.6,
+    "bell_length_mm": 18.6,
+    "overall_length_mm": 18.6,
+    "visual_length_mm": 18.649999618530273
+  },
+  "motor_positions": [
+    {
+      "axis": "+X",
+      "centerline_yz_mm": [
+        118.0,
+        0.0
+      ],
+      "label": "horizontal_right",
+      "mounting_face_position_mm": [
+        36.0,
+        118.0,
+        0.0
+      ]
+    },
+    {
+      "axis": "+X",
+      "centerline_yz_mm": [
+        0.0,
+        118.0
+      ],
+      "label": "vertical_up",
+      "mounting_face_position_mm": [
+        36.0,
+        0.0,
+        118.0
+      ]
+    },
+    {
+      "axis": "+X",
+      "centerline_yz_mm": [
+        -118.0,
+        0.0
+      ],
+      "label": "horizontal_left",
+      "mounting_face_position_mm": [
+        36.0,
+        -118.0,
+        0.0
+      ]
+    },
+    {
+      "axis": "+X",
+      "centerline_yz_mm": [
+        0.0,
+        -118.0
+      ],
+      "label": "vertical_down",
+      "mounting_face_position_mm": [
+        36.0,
+        0.0,
+        -118.0
+      ]
+    }
+  ],
+  "motor_step_source": "C:/Users/marcu/Downloads/XING2 1404 v5.step",
+  "openfoam": {
+    "case_dir": "generated\\cfd_iterations\\iter00_baseline\\openfoam",
+    "enabled": true,
+    "freestream_velocity_mps": [
+      -20.0,
+      0.0,
+      0.0
+    ],
+    "include_motors_in_wall": true,
+    "include_propellers_in_wall": false,
+    "note": "OpenFOAM wall geometry excludes visual propeller rings/blades; model propellers with an actuator disk, MRF, or AMI setup separately.",
+    "solver": "simpleFoam",
+    "surfaceFeaturesDict": "generated\\cfd_iterations\\iter00_baseline\\openfoam\\system\\surfaceFeaturesDict",
+    "wall_stats": {
+      "area_mm2": 120463.21195477349,
+      "body_count": 1,
+      "bounds": {
+        "max": [
+          142.5,
+          131.49855041503906,
+          131.49855041503906
+        ],
+        "min": [
+          -142.5,
+          -131.49855041503906,
+          -131.49855041503906
+        ],
+        "size": [
+          285.0,
+          262.9971008300781,
+          262.9971008300781
+        ]
+      },
+      "euler_number": 2,
+      "faces": 52230,
+      "is_watertight": true,
+      "name": "needletail_cfd_clean_boolean_union",
+      "vertices": 26117,
+      "volume_mm3": 898880.1819283352
+    },
+    "wall_stats_meters": {
+      "area_mm2": 0.12046321195471411,
+      "body_count": 1,
+      "bounds": {
+        "max": [
+          0.1425,
+          0.131498550415,
+          0.131498550415
+        ],
+        "min": [
+          -0.1425,
+          -0.131498550415,
+          -0.131498550415
+        ],
+        "size": [
+          0.285,
+          0.26299710083,
+          0.26299710083
+        ]
+      },
+      "euler_number": 2,
+      "faces": 52230,
+      "is_watertight": true,
+      "name": "needletail_cfd_clean_boolean_union_scaled_0.001",
+      "vertices": 26117,
+      "volume_mm3": 0.0008988801819277046
+    },
+    "wall_surface": "generated\\cfd_iterations\\iter00_baseline\\openfoam\\constant\\triSurface\\needletail_wall.stl",
+    "wall_surface_meters": "generated\\cfd_iterations\\iter00_baseline\\openfoam\\constant\\triSurface\\needletail_wall_m.stl"
+  },
+  "propeller_configuration": {
+    "flight_direction": "+X",
+    "motor_front_offset_mm": 18.649999618530273,
+    "motor_front_reference_x_mm": 54.64999961853027,
+    "requested": "puller",
+    "rule": "puller requires propeller plane x to be greater than the motor front reference x",
+    "validated_as_puller": true
+  },
+  "propeller_note": "Generated propellers are visualization/exploration substitutes, not traced Nazgul T4030 blade geometry.",
+  "propeller_positions": [
+    {
+      "blades": 2,
+      "diameter_mm": 101.6,
+      "direction": 1,
+      "label": "horizontal_right",
+      "position_mm": [
+        62.5,
+        118.0,
+        0.0
+      ]
+    },
+    {
+      "blades": 2,
+      "diameter_mm": 101.6,
+      "direction": -1,
+      "label": "vertical_up",
+      "position_mm": [
+        62.5,
+        0.0,
+        118.0
+      ]
+    },
+    {
+      "blades": 2,
+      "diameter_mm": 101.6,
+      "direction": -1,
+      "label": "horizontal_left",
+      "position_mm": [
+        62.5,
+        -118.0,
+        0.0
+      ]
+    },
+    {
+      "blades": 2,
+      "diameter_mm": 101.6,
+      "direction": 1,
+      "label": "vertical_down",
+      "position_mm": [
+        62.5,
+        0.0,
+        -118.0
+      ]
+    }
+  ],
+  "section_loop_points": 128,
+  "units": "mm"
+}

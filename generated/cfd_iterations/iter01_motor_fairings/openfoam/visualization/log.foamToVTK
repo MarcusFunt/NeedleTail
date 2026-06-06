@@ -1,0 +1,48 @@
+/*---------------------------------------------------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Website:  https://openfoam.org
+    \\  /    A nd           | Version:  13
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+Build  : 13-441953dfbb42
+Exec   : foamToVTK -case /mnt/c/Users/marcu/Documents/NeedleTail/generated/cfd_iterations/iter01_motor_fairings/openfoam -latestTime -nearCellValue -fields (p U) -useTimeName
+Date   : Jun 06 2026
+Time   : 13:06:55
+Host   : "MarcusLaptop"
+PID    : 3119
+I/O    : uncollated
+Case   : /mnt/c/Users/marcu/Documents/NeedleTail/generated/cfd_iterations/iter01_motor_fairings/openfoam
+nProcs : 1
+sigFpe : Enabling floating point exception trapping (FOAM_SIGFPE).
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 10)
+allowSystemOperations : Allowing user-supplied system call operations
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+--> FOAM Warning : 
+    From function int main(int, char**)
+    in file foamToVTK.C at line 358
+    Using neighbouring cell value instead of patch value
+
+Create mesh for time = 28
+
+Time: 28
+    volScalarFields            : p
+    volVectorFields            : U
+
+    Internal  : "/mnt/c/Users/marcu/Documents/NeedleTail/generated/cfd_iterations/iter01_motor_fairings/openfoam/VTK/openfoam_28.vtk"
+    Original cells:35860 points:40181   Additional cells:10220  additional points:690
+
+Combining patches:
+    patch 0 inlet
+    patch 1 outlet
+    patch 2 farfield
+    patch 3 needletail_wall
+    Patch     : "/mnt/c/Users/marcu/Documents/NeedleTail/generated/cfd_iterations/iter01_motor_fairings/openfoam/VTK/inlet/inlet_28.vtk"
+    Patch     : "/mnt/c/Users/marcu/Documents/NeedleTail/generated/cfd_iterations/iter01_motor_fairings/openfoam/VTK/outlet/outlet_28.vtk"
+    Patch     : "/mnt/c/Users/marcu/Documents/NeedleTail/generated/cfd_iterations/iter01_motor_fairings/openfoam/VTK/farfield/farfield_28.vtk"
+    Patch     : "/mnt/c/Users/marcu/Documents/NeedleTail/generated/cfd_iterations/iter01_motor_fairings/openfoam/VTK/needletail_wall/needletail_wall_28.vtk"
+End
+

@@ -1,0 +1,130 @@
+{
+  "checks": {
+    "cad_kernel_boolean_union_performed": false,
+    "end_caps": true,
+    "explicit_triangular_faces": true,
+    "matching_loop_counts": true,
+    "mesh_boolean_union_performed": true,
+    "openfoam_wall_excludes_propellers": true,
+    "openfoam_wall_includes_motors": true,
+    "openfoam_wall_surface_exported": true,
+    "ordered_3d_station_loops": true,
+    "propeller_puller_configuration": true,
+    "step_motor_conversion_performed": true
+  },
+  "limitations": [
+    "Generated propellers are optional visualization geometry and are not faithful Nazgul T4030 blade scans.",
+    "needletail_cfd_clean.stl is a Manifold3D mesh boolean union, not a native STEP/OpenCascade CAD solid.",
+    "The STEP-derived motor STL is aligned for OpenSCAD reference use but remains detailed and non-watertight; use motor_mode=\"envelope\" for CFD unless the accurate mesh is further cleaned."
+  ],
+  "mesh_exports": {
+    "needletail_cfd_clean.stl": {
+      "area_mm2": 122712.66594407952,
+      "body_count": 5,
+      "bounds": {
+        "max": [
+          142.5,
+          131.49855041503906,
+          131.49855041503906
+        ],
+        "min": [
+          -142.5,
+          -131.49855041503906,
+          -131.49855041503906
+        ],
+        "size": [
+          285.0,
+          262.9971008300781,
+          262.9971008300781
+        ]
+      },
+      "euler_number": 10,
+      "faces": 57990,
+      "is_watertight": true,
+      "name": "needletail_cfd_clean_boolean_union",
+      "vertices": 29005,
+      "volume_mm3": 902495.0732839186
+    },
+    "needletail_outer_mold_line.stl": {
+      "area_mm2": 149502.43753758955,
+      "body_count": 13,
+      "bounds": {
+        "max": [
+          142.5,
+          131.49854959958864,
+          131.49854959958864
+        ],
+        "min": [
+          -142.5,
+          -131.49854959958864,
+          -131.49854959958864
+        ],
+        "size": [
+          285.0,
+          262.9970991991773,
+          262.9970991991773
+        ]
+      },
+      "euler_number": 26,
+      "faces": 55040,
+      "is_watertight": true,
+      "name": "needletail_outer_mold_line",
+      "vertices": 27546,
+      "volume_mm3": 951455.1707165343
+    },
+    "needletail_with_motors.stl": {
+      "area_mm2": 122712.66594407952,
+      "body_count": 5,
+      "bounds": {
+        "max": [
+          142.5,
+          131.49855041503906,
+          131.49855041503906
+        ],
+        "min": [
+          -142.5,
+          -131.49855041503906,
+          -131.49855041503906
+        ],
+        "size": [
+          285.0,
+          262.9971008300781,
+          262.9971008300781
+        ]
+      },
+      "euler_number": 10,
+      "faces": 57990,
+      "is_watertight": true,
+      "name": "needletail_cfd_clean_boolean_union",
+      "vertices": 29005,
+      "volume_mm3": 902495.0732839186
+    },
+    "needletail_with_propellers.stl": {
+      "area_mm2": 132473.10766416302,
+      "body_count": 17,
+      "bounds": {
+        "max": [
+          142.5,
+          165.4506670107482,
+          141.37864210373723
+        ],
+        "min": [
+          -142.5,
+          -165.4506670107482,
+          -141.3786421037372
+        ],
+        "size": [
+          285.0,
+          330.9013340214964,
+          282.7572842074744
+        ]
+      },
+      "euler_number": 26,
+      "faces": 62118,
+      "is_watertight": true,
+      "name": "needletail_with_propellers",
+      "vertices": 31085,
+      "volume_mm3": 908480.31813085
+    }
+  }
+}

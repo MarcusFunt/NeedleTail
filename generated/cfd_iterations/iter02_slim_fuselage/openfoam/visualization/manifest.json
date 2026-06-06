@@ -1,0 +1,47 @@
+{
+  "case_dir": "/mnt/c/Users/marcu/Documents/NeedleTail/generated/cfd_iterations/iter02_slim_fuselage/openfoam",
+  "label": "iter02_slim_fuselage",
+  "time": "28",
+  "vtk": {
+    "volume": "/mnt/c/Users/marcu/Documents/NeedleTail/generated/cfd_iterations/iter02_slim_fuselage/openfoam/VTK/openfoam_28.vtk",
+    "wall": "/mnt/c/Users/marcu/Documents/NeedleTail/generated/cfd_iterations/iter02_slim_fuselage/openfoam/VTK/needletail_wall/needletail_wall_28.vtk"
+  },
+  "images": [
+    {
+      "kind": "wall pressure",
+      "file": "/mnt/c/Users/marcu/Documents/NeedleTail/generated/cfd_iterations/iter02_slim_fuselage/openfoam/visualization/wall_pressure_perspective.png",
+      "scalar": "p",
+      "range": [
+        -152.1959991455078,
+        79.27372741699219
+      ]
+    },
+    {
+      "kind": "wall near-cell speed",
+      "file": "/mnt/c/Users/marcu/Documents/NeedleTail/generated/cfd_iterations/iter02_slim_fuselage/openfoam/visualization/wall_speed_perspective.png",
+      "scalar": "U_mag",
+      "range": [
+        14.413921536740594,
+        21.62088429227942
+      ]
+    },
+    {
+      "kind": "horizontal midplane speed",
+      "file": "/mnt/c/Users/marcu/Documents/NeedleTail/generated/cfd_iterations/iter02_slim_fuselage/openfoam/visualization/slice_z0_speed_top.png",
+      "scalar": "U_mag",
+      "range": [
+        14.606336656196756,
+        21.568865972864284
+      ]
+    },
+    {
+      "kind": "vertical midplane speed",
+      "file": "/mnt/c/Users/marcu/Documents/NeedleTail/generated/cfd_iterations/iter02_slim_fuselage/openfoam/visualization/slice_y0_speed_side.png",
+      "scalar": "U_mag",
+      "range": [
+        14.48415080736708,
+        21.33302313519639
+      ]
+    }
+  ]
+}

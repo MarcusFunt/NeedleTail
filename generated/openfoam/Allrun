@@ -1,0 +1,8 @@
+#!/bin/sh
+set -e
+surfaceFeatures
+blockMesh
+snappyHexMesh -overwrite
+checkMesh
+simpleFoam
+foamToVTK -latestTime -nearCellValue -fields '(p U)' -useTimeName
